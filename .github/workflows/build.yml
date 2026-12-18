@@ -56,8 +56,15 @@ jobs:
       - name: iOS SDK'lari kur
         run: |
           set -e
-          git clone --depth 1 https://github.com/theos/sdks.git "$THEOS/sdks"
-          echo "Kullanilabilir SDK'lar:"
+          # Theos klonu artik sdks/ klasorunu iceriyor olabilir; varsa kullan,
+          # yoksa bosaltip klonla (aksi halde clone exit 128 verir).
+          if ls "$THEOS"/sdks/*.sdk >/dev/null 2>&1; then
+            echo "Theos ile gelen SDK kullaniliyor:"
+          else
+            rm -rf "$THEOS/sdks"
+            git clone --depth 1 https://github.com/theos/sdks.git "$THEOS/sdks"
+            echo "theos/sdks klonlandi:"
+          fi
           ls "$THEOS/sdks"
           ls -d "$THEOS"/sdks/*.sdk | head -20
 
@@ -105,7 +112,7 @@ jobs:
           ls -la dist/
 
       - name: Artefakt yukle (DEB + gunluk + SHA256)
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: velo-wasd-${{ github.sha }}

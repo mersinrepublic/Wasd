@@ -1,0 +1,123 @@
+name: Build VELO WASD
+
+# El ile tetikleme (Actions sekmesi > Run workflow) ve push/PR'da derleme.
+on:
+  workflow_dispatch:
+    inputs:
+      package_scheme:
+        description: "Paket semasi"
+        required: true
+        default: "rootless"
+        type: choice
+        options:
+          - rootless
+          - rootful
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  THEOS: ${{ github.workspace }}/theos
+
+jobs:
+  build:
+    name: Build DEB (macOS/Theos, ARM64)
+    runs-on: macos-14
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Xcode ve SDK bilgisi
+        run: |
+          xcode-select -p
+          xcodebuild -version
+          clang --version | head -1
+          ls /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/ || true
+
+      - name: Theos kur (sabitlenmemis dal yerine kayit loglanir)
+        run: |
+          set -e
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+          git -C "$THEOS" log -1 --oneline || true
+          git -C "$THEOS" submodule status || true
+
+      - name: iOS SDK'lari kur
+        run: |
+          set -e
+          git clone --depth 1 https://github.com/theos/sdks.git "$THEOS/sdks"
+          echo "Kullanilabilir SDK'lar:"
+          ls "$THEOS/sdks"
+          ls -d "$THEOS"/sdks/*.sdk | head -20
+
+      - name: Paketleme araclarini kur (dpkg-deb gerekli, ldid best-effort)
+        run: |
+          set -e
+          brew install dpkg
+          dpkg-deb --version | head -1
+          # ldid bazi runner imajlarinda formula olarak bulunamayabilir;
+          # bulunamazsa acikca loglayip devam et (Theos rootless'ta imzasiz
+          # da paketleyebilir). Hata gizlenmiyor: kosu logunda gorunur.
+          brew install ldid || echo "::warning::ldid brew ile kurulamadi, devam ediliyor"
+          ldid -version || ldid --version || echo "::warning::ldid bulunamadi"
+
+      - name: Temiz derleme
+        env:
+          PACKAGE_SCHEME: ${{ inputs.package_scheme || 'rootless' }}
+        run: |
+          set -e
+          printenv PACKAGE_SCHEME || true
+          cat Makefile
+          cat control.plist
+          make clean || true
+          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME="$PACKAGE_SCHEME" 2>&1 | tee build.log
+
+      - name: DEB dogrulama
+        if: success()
+        run: |
+          set -e
+          ls -la packages/
+          for deb in packages/*.deb; do
+            echo "== $deb =="
+            dpkg-deb --info "$deb"
+            dpkg-deb --contents "$deb"
+          done
+
+      - name: SHA256 uret
+        if: success()
+        run: |
+          set -e
+          mkdir -p dist
+          cp packages/*.deb dist/ 2>/dev/null || cp packages/*.deb dist/
+          (cd dist && shasum -a 256 *.deb > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+          ls -la dist/
+
+      - name: Artefakt yukle (DEB + gunluk + SHA256)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: velo-wasd-${{ github.sha }}
+          path: |
+            packages/*.deb
+            dist/
+            build.log
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Gunlukleri hata durumunda da yukle
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: velo-wasd-build-log-${{ github.sha }}
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 30

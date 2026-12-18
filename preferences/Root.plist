@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Uygulama ici panel VELO tutamacindan acilir. Ayarlar bu panelden de yazilabilir; tipik kullanim uygulama ici paneldir.</string>
+			<key>label</key>
+			<string>Genel</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.velo.wasd</string>
+			<key>key</key>
+			<string>veloEnabled</string>
+			<key>label</key>
+			<string>Sistemi etkinleştir</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.velo.wasd</string>
+			<key>key</key>
+			<string>veloOverlayVisible</string>
+			<key>label</key>
+			<string>Kontrol panelini göster</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<string>auto</string>
+			<key>defaults</key>
+			<string>com.velo.wasd</string>
+			<key>key</key>
+			<string>veloBackendMode</string>
+			<key>label</key>
+			<string>Girdi backend'i</string>
+			<key>validTitles</key>
+			<array>
+				<string>Auto (Gamepad, sonra HID probu)</string>
+				<string>Gamepad (GCVirtualController)</string>
+				<string>HID (özel prob)</string>
+				<string>Kapalı</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<string>auto</string>
+				<string>gamecontroller</string>
+				<string>hid</string>
+				<string>none</string>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Tuşlar</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>64</real>
+			<key>defaults</key>
+			<string>com.velo.wasd</string>
+			<key>key</key>
+			<string>veloKeySize</string>
+			<key>label</key>
+			<string>Tuş boyutu (36–110)</string>
+			<key>max</key>
+			<real>110</real>
+			<key>min</key>
+			<real>36</real>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>0.55</real>
+			<key>defaults</key>
+			<string>com.velo.wasd</string>
+			<key>key</key>
+			<string>veloOpacity</string>
+			<key>label</key>
+			<string>Şeffaflık (0.15–1.0)</string>
+			<key>max</key>
+			<real>1</real>
+			<key>min</key>
+			<real>0.15</real>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>12</real>
+			<key>defaults</key>
+			<string>com.velo.wasd</string>
+			<key>key</key>
+			<string>veloPrefSpacing</string>
+			<key>label</key>
+			<string>Tuş aralığı (0–32)</string>
+			<key>max</key>
+			<real>32</real>
+			<key>min</key>
+			<real>0</real>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>1.0.0 · MIT Lisansı · Geliştirici: VELO WASD katılımcıları. iPhone 11 / iOS 27.2.1 kombinasyonu cihazda doğrulanmadı; ayrıntılar depodaki docs/COMPATIBILITY.md dosyasindadir.</string>
+			<key>label</key>
+			<string>Bilgiler</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>openGuide</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Kurulum / Kaldırma Özeti</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>resetDefaults</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Varsayılanlara Dön</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>VELO WASD</string>
+</dict>
+</plist>

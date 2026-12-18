@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Package</key>
+	<string>com.velo.wasd</string>
+	<key>Name</key>
+	<string>VELO WASD</string>
+	<key>Version</key>
+	<string>1.0.0</string>
+	<key>Architecture</key>
+	<string>iphoneos-arm64</string>
+	<key>Description</key>
+	<string>Sanal WASD oyun kontrol paneli (rootless). Girdi backend durumu dürüstçe raporlanır; ayrıntılar için README ve docs/COMPATIBILITY.md dosyasına bakin.</string>
+	<key>Maintainer</key>
+	<string>VELO WASD contributors</string>
+	<key>Author</key>
+	<string>VELO WASD contributors</string>
+	<key>Section</key>
+	<string>Tweaks</string>
+	<key>Depends</key>
+	<array>
+		<string>mobilesubstrate</string>
+		<string>firmware (&gt;= 14.0)</string>
+	</array>
+</dict>
+</plist>

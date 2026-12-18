@@ -1,0 +1,18 @@
+# Theos cikti
+packages/
+.theos/
+*.deb
+build.log
+
+# macOS / editör
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+
+# Guvenlik: token/anahtarlari asla commitlemeyin
+*.p12
+*.pem
+*.key
+.env

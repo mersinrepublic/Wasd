@@ -29,7 +29,9 @@ env:
 jobs:
   build:
     name: Build DEB (macOS/Theos, ARM64)
-    runs-on: macos-14
+    # macos-14 (Aralik 2026'da) kaldirildi: 'macos-14-arm64-us-default' not supported.
+    # macos-latest kullanilir; Xcode/SDK surumu kosu logunda goruntulenir.
+    runs-on: macos-latest
     timeout-minutes: 45
 
     steps:

@@ -4,6 +4,8 @@
 # iOS 27 SDK'si gerekmez; derleme en guncel SDK ile yapilir ve
 # binary iOS 14+ cihaza kurulur (bkz. docs/COMPATIBILITY.md).
 
+include $(THEOS)/makefiles/common.mk
+
 TARGET := iphone:clang:latest:14.0
 THEOS_PACKAGE_SCHEME = rootless
 

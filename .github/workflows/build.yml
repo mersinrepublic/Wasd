@@ -83,7 +83,7 @@ jobs:
         env:
           PACKAGE_SCHEME: ${{ inputs.package_scheme || 'rootless' }}
         run: |
-          set -e
+          set -eo pipefail
           printenv PACKAGE_SCHEME || true
           cat Makefile
           cat control.plist

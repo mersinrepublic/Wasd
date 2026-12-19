@@ -429,6 +429,7 @@ typedef NS_ENUM(NSInteger, VeloSettingsSection) {
     __weak typeof(self) weakSelf = self;
     [a addAction:[UIAlertAction actionWithTitle:@"Olustur" style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
         VeloSettingsViewController *strongSelf = weakSelf;
+        if (!strongSelf) return;
         NSString *name = a.textFields.firstObject.text ?: @"";
         if ([VeloPrefs addCustomProfileNamed:name]) {
             [strongSelf.manager setActiveProfile:[VeloPrefs sanitizedProfileName:name]];
@@ -488,6 +489,7 @@ typedef NS_ENUM(NSInteger, VeloSettingsSection) {
     __weak typeof(self) weakSelf = self;
     [a addAction:[UIAlertAction actionWithTitle:@"Aktar" style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
         VeloSettingsViewController *strongSelf = weakSelf;
+        if (!strongSelf) return;
         NSString *text = a.textFields.firstObject.text ?: @"";
         NSData *data = [text dataUsingEncoding:NSUTF8StringEncoding];
         NSError *err = nil;

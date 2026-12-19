@@ -488,7 +488,7 @@ static void VeloPrefsChangedCallback(CFNotificationCenterRef center, void *obser
 
 - (void)loadProfile:(NSString *)profile {
     [self.engine releaseAll];
-    self.activeProfile = [VeloPrefs sanitizedProfileName:profile];
+    _activeProfile = [[VeloPrefs sanitizedProfileName:profile] copy];
     NSDictionary *stored = [VeloPrefs positionsForProfile:self.activeProfile];
     NSMutableDictionary *clean = [NSMutableDictionary dictionary];
     for (NSString *title in stored) {

@@ -5,5 +5,6 @@ VeloWASDPrefs_FILES = VeloPreferencesController.m
 VeloWASDPrefs_INSTALL_PATH = /Library/PreferenceBundles
 VeloWASDPrefs_CFLAGS = -fobjc-arc
 VeloWASDPrefs_FRAMEWORKS = UIKit
+VeloWASDPrefs_PRIVATE_FRAMEWORKS = Preferences
 
 include $(THEOS_MAKE_PATH)/bundle.mk

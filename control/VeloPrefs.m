@@ -23,7 +23,7 @@ NSString * const VeloPrefEditMode = @"veloEditMode";
 @implementation VeloPrefs
 
 + (void)synchronize {
-    CFPreferencesAppSynchronize((CFStringRef)VeloPrefsDomain);
+    CFPreferencesAppSynchronize((__bridge CFStringRef)VeloPrefsDomain);
 }
 
 + (id)copyValueForKey:(NSString *)key {

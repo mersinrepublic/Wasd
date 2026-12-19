@@ -7,7 +7,7 @@
 #import "KeyboardEventBackend.h"
 #import <dlfcn.h>
 #import <objc/runtime.h>
-#import <quartzcore/quartzcore.h>
+#import <QuartzCore/QuartzCore.h>
 
 @interface KeyboardEventBackend () {
     id _virtualController;   // GCVirtualController (id olarak tutulur)

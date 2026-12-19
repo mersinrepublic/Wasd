@@ -1,0 +1,10 @@
+Package: com.velo.wasd
+Name: VELO WASD
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Sanal WASD oyun kontrol paneli (rootless). Girdi backend durumu durustce raporlanir; ayrintilar icin README ve docs/COMPATIBILITY.md dosyasina bakin.
+Maintainer: VELO WASD contributors
+Author: VELO WASD contributors
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 14.0)
+

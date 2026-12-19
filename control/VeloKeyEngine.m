@@ -119,7 +119,7 @@ NSArray<NSNumber *> *VeloAllKeys(void) {
 
 - (void)releaseAll {
     // Once engine durumu, sonra backend (backend releaseAllKeys pesinen birakir).
-    NSArray<NSNumber *> *snapshot = [self.pressed copy];
+    NSSet<NSNumber *> *snapshot = [self.pressed copy];
     [self.pressed removeAllObjects];
     for (NSNumber *n in snapshot) {
         [self.activeBackend sendKeyUp:(VeloKey)[n integerValue]];

@@ -33,6 +33,7 @@ required = [
     "preferences/Makefile", "preferences/VeloPreferencesController.h",
     "preferences/VeloPreferencesController.m", "preferences/Root.plist",
     "preferences/Info.plist",
+    "layout/DEBIAN/control",
     "layout/Library/PreferenceLoader/Preferences/VeloWASDPrefs.plist",
     "docs/COMPATIBILITY.md", "docs/INSTALL.md",
 ]

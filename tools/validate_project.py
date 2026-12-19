@@ -20,20 +20,19 @@ def check(cond, msg):
         failures.append(msg)
 
 required = [
-    "Makefile", "control.plist", "VeloWASD.plist", "README.md", "LICENSE",
+    "Makefile", "control", "control.plist", "VeloWASD.plist", "README.md", "LICENSE",
     ".github/workflows/build.yml",
-    "control/Tweak.xm", "control/VeloOverlay.h", "control/VeloOverlay.m",
-    "control/VeloKeyEngine.h", "control/VeloKeyEngine.m",
-    "control/InputBackend.h",
-    "control/KeyboardEventBackend.h", "control/KeyboardEventBackend.m",
-    "control/BluetoothHIDBackend.h", "control/BluetoothHIDBackend.m",
-    "control/UnsupportedBackend.h", "control/UnsupportedBackend.m",
-    "control/VeloPrefs.h", "control/VeloPrefs.m",
-    "control/VeloSettingsViewController.h", "control/VeloSettingsViewController.m",
+    "src/Tweak.xm", "src/VeloOverlay.h", "src/VeloOverlay.m",
+    "src/VeloKeyEngine.h", "src/VeloKeyEngine.m",
+    "src/InputBackend.h",
+    "src/KeyboardEventBackend.h", "src/KeyboardEventBackend.m",
+    "src/BluetoothHIDBackend.h", "src/BluetoothHIDBackend.m",
+    "src/UnsupportedBackend.h", "src/UnsupportedBackend.m",
+    "src/VeloPrefs.h", "src/VeloPrefs.m",
+    "src/VeloSettingsViewController.h", "src/VeloSettingsViewController.m",
     "preferences/Makefile", "preferences/VeloPreferencesController.h",
     "preferences/VeloPreferencesController.m", "preferences/Root.plist",
     "preferences/Info.plist",
-    "layout/DEBIAN/control",
     "layout/Library/PreferenceLoader/Preferences/VeloWASDPrefs.plist",
     "docs/COMPATIBILITY.md", "docs/INSTALL.md",
 ]
@@ -90,7 +89,7 @@ for rel in ("Makefile", "preferences/Makefile"):
         warnings.append(f"{rel} satirlari kontrol edin: {bad}")
 
 # ObjC kaynaklarinda kaba parantez dengesi (string yorumlari ayristirmadan!)
-for p in sorted((ROOT / "control").glob("*.[hm]*")) + sorted((ROOT / "preferences").glob("*.[hm]*")):
+for p in sorted((ROOT / "src").glob("*.[hm]*")) + sorted((ROOT / "preferences").glob("*.[hm]*")):
     text = p.read_text(encoding="utf-8")
     for a, b, name in (("{", "}", "kume"), ("(", ")", "parantez"), ("[", "]", "koseli")):
         if text.count(a) != text.count(b):

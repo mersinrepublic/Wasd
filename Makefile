@@ -11,14 +11,14 @@ THEOS_PACKAGE_SCHEME ?= rootless
 include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = VeloWASD
-VeloWASD_FILES = control/Tweak.xm \
-	control/VeloOverlay.m \
-	control/VeloKeyEngine.m \
-	control/KeyboardEventBackend.m \
-	control/BluetoothHIDBackend.m \
-	control/UnsupportedBackend.m \
-	control/VeloPrefs.m \
-	control/VeloSettingsViewController.m
+VeloWASD_FILES = src/Tweak.xm \
+	src/VeloOverlay.m \
+	src/VeloKeyEngine.m \
+	src/KeyboardEventBackend.m \
+	src/BluetoothHIDBackend.m \
+	src/UnsupportedBackend.m \
+	src/VeloPrefs.m \
+	src/VeloSettingsViewController.m
 VeloWASD_CFLAGS = -fobjc-arc -Wall -Wextra -Wno-unused-parameter
 VeloWASD_FRAMEWORKS = UIKit GameController Foundation CoreGraphics QuartzCore
 VeloWASD_LDFLAGS = -ldl

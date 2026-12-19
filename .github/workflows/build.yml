@@ -83,7 +83,7 @@ jobs:
           set -eo pipefail
           printenv PACKAGE_SCHEME || true
           cat Makefile
-          cat layout/DEBIAN/control
+          cat control
           make clean || true
           set +e
           make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME="$PACKAGE_SCHEME" 2>&1 | tee build.log

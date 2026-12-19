@@ -29,9 +29,10 @@ env:
 jobs:
   build:
     name: Build DEB (macOS/Theos, ARM64)
-    # macos-15 (arm64) uzun sure 'queued' kaldigi icin macos-15-intel
-    # kullaniliyor; Xcode clang ile hedef iOS ARM64 olarak derlenir.
-    runs-on: macos-15-intel
+    # Homebrew Intel x86_64 bottle destegini Eylul 2026'da biraktigi icin
+    # macos-15-intel'de dpkg kaynaktan derlenip takiliyor; macos-15 (ARM64)
+    # kullaniliyor (hazir bottle + hizli prebuilt ldid).
+    runs-on: macos-15
     timeout-minutes: 15
 
     steps:

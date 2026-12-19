@@ -32,7 +32,7 @@ jobs:
     # macos-15 (arm64) uzun sure 'queued' kaldigi icin macos-15-intel
     # kullaniliyor; Xcode clang ile hedef iOS ARM64 olarak derlenir.
     runs-on: macos-15-intel
-    timeout-minutes: 45
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
@@ -67,12 +67,25 @@ jobs:
           ls "$THEOS/sdks"
           ls -d "$THEOS"/sdks/*.sdk | head -20
 
-      - name: Paketleme araclarini kur (dpkg-deb gerekli, ldid best-effort)
+      - name: Paketleme araclarini kur (hizli, kaynaktan derleme yok)
         run: |
           set -e
-          brew install dpkg
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          export HOMEBREW_NO_INSTALL_CLEANUP=1
+          export HOMEBREW_NO_ANALYTICS=1
+          if ! command -v dpkg-deb >/dev/null 2>&1; then
+            brew install --force-bottle dpkg || brew install dpkg
+          fi
           dpkg-deb --version | head -1
-          brew install ldid-procursus || brew install ldid || echo "::warning::ldid brew ile kurulamadi, devam ediliyor"
+          if ! command -v ldid >/dev/null 2>&1; then
+            ARCH="$(uname -m)"
+            if [ "$ARCH" = "arm64" ]; then
+              LDID_URL="https://github.com/ProcursusTeam/ldid/releases/latest/download/ldid_macosx_arm64"
+            else
+              LDID_URL="https://github.com/ProcursusTeam/ldid/releases/latest/download/ldid_macosx_x86_64"
+            fi
+            curl -fsSL "$LDID_URL" -o /tmp/ldid && chmod +x /tmp/ldid && sudo mv /tmp/ldid /usr/local/bin/ldid || echo "::warning::ldid indirilemedi, devam ediliyor"
+          fi
           command -v ldid || echo "::warning::ldid bulunamadi"
 
       - name: Temiz derleme

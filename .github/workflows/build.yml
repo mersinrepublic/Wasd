@@ -29,10 +29,9 @@ env:
 jobs:
   build:
     name: Build DEB (macOS/Theos, ARM64)
-    # macos-14 (Aralik 2026'da) kaldirildi: 'macos-14-arm64-us-default' not supported.
-    # macos-latest uzun sure kuyrukta kaldi; macos-15 (arm64) deneniyor.
-    # Xcode/SDK surumu kosu logunda goruntulenir.
-    runs-on: macos-15
+    # macos-15 (arm64) uzun sure 'queued' kaldigi icin macos-15-intel
+    # kullaniliyor; Xcode clang ile hedef iOS ARM64 olarak derlenir.
+    runs-on: macos-15-intel
     timeout-minutes: 45
 
     steps:

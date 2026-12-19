@@ -4,11 +4,11 @@
 # iOS 27 SDK'si gerekmez; derleme en guncel SDK ile yapilir ve
 # binary iOS 14+ cihaza kurulur (bkz. docs/COMPATIBILITY.md).
 
-include $(THEOS)/makefiles/common.mk
-
 TARGET := iphone:clang:latest:14.0
 ARCHS = arm64
-THEOS_PACKAGE_SCHEME = rootless
+THEOS_PACKAGE_SCHEME ?= rootless
+
+include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = VeloWASD
 VeloWASD_FILES = control/Tweak.xm \

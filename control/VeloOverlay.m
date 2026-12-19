@@ -354,8 +354,8 @@ static void VeloPrefsChangedCallback(CFNotificationCenterRef center, void *obser
 
 - (void)dealloc {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
-    CFNotificationCenterRemoveObserver(CFNotificationCenterGetDarwinNotifyCenter(),
-                                       (__bridge void *)self);
+    CFNotificationCenterRemoveEveryObserver(CFNotificationCenterGetDarwinNotifyCenter(),
+                                            (__bridge void *)self);
 }
 
 - (NSString *)sanitizedKnownProfile:(NSString *)name {
@@ -468,10 +468,10 @@ static void VeloPrefsChangedCallback(CFNotificationCenterRef center, void *obser
     [VeloPrefs setPositions:[self.normalizedCenters copy] forProfile:self.activeProfile];
 }
 
-- (void)keyDidMove:(VeloKey)key toCenter:(CGPoint)center {
+- (void)keyDidMove:(NSInteger)key toCenter:(CGPoint)center {
     UIView *rootView = self.rootVC.view;
     if (rootView.bounds.size.width <= 0) return;
-    self.normalizedCenters[VeloKeyTitle(key)] = @{
+    self.normalizedCenters[VeloKeyTitle((VeloKey)key)] = @{
         @"x": @(center.x / rootView.bounds.size.width),
         @"y": @(center.y / rootView.bounds.size.height)
     };

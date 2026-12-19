@@ -73,11 +73,8 @@ jobs:
           set -e
           brew install dpkg
           dpkg-deb --version | head -1
-          # ldid bazi runner imajlarinda formula olarak bulunamayabilir;
-          # bulunamazsa acikca loglayip devam et (Theos rootless'ta imzasiz
-          # da paketleyebilir). Hata gizlenmiyor: kosu logunda gorunur.
-          brew install ldid || echo "::warning::ldid brew ile kurulamadi, devam ediliyor"
-          ldid -version || ldid --version || echo "::warning::ldid bulunamadi"
+          brew install ldid-procursus || brew install ldid || echo "::warning::ldid brew ile kurulamadi, devam ediliyor"
+          command -v ldid || echo "::warning::ldid bulunamadi"
 
       - name: Temiz derleme
         env:
@@ -88,7 +85,15 @@ jobs:
           cat Makefile
           cat layout/DEBIAN/control
           make clean || true
+          set +e
           make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME="$PACKAGE_SCHEME" 2>&1 | tee build.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          if [ "$rc" -ne 0 ]; then
+            echo "=== build.log son 80 satir ==="
+            tail -n 80 build.log || true
+            exit "$rc"
+          fi
 
       - name: DEB dogrulama
         if: success()
